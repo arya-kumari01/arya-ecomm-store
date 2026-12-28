@@ -28,6 +28,7 @@ import ProductCustomizableOptions from '@dropins/storefront-pdp/containers/Produ
 
 // Libs
 import { rootLink, fetchPlaceholders } from '../../scripts/commerce.js';
+import { createImageMagnifier } from './magnifier.js';
 
 // Initializers
 import { IMAGES_SIZES } from '../../scripts/initializers/pdp.js';
@@ -137,8 +138,12 @@ export default async function decorate(block) {
 
     CarouselMainImage: (ctx) => {
       if (ctx.mediaType === 'image') {
+        const config = imageSlotConfig(ctx);
         tryRenderAemAssetsImage(ctx, {
-          ...imageSlotConfig(ctx),
+          ...config,
+          // the main product image is the LCP element: load it eagerly, with high priority
+          imageProps: { ...config.imageProps, loading: 'eager', fetchpriority: 'high' },
+          wrapper: createImageMagnifier(),
         });
       }
     },

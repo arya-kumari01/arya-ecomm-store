@@ -903,3 +903,36 @@ body:has(.seller-assisted-buying-banner) {
     display: inline-block;
   }
 }
+
+/* Small phones: tighten the header so the account icon stays on screen */
+@media (max-width: 480px) {
+  header nav {
+    grid-template-columns: auto minmax(0, 1fr) auto auto;
+    gap: 0 8px;
+    padding: 0 12px;
+  }
+
+  header nav[aria-expanded='true'] {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  header nav .nav-brand {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  header nav .nav-tools {
+    gap: 0;
+  }
+
+  header nav .nav-tools-wrapper > button,
+  header nav .nav-tools button.nav-cart-button,
+  header nav .nav-tools button.nav-wishlist-button,
+  header nav .nav-tools button.nav-search-button {
+    width: 36px;
+    height: 36px;
+    padding: 6px;
+  }
+}

@@ -22,6 +22,7 @@ import {
   decorateSections,
   IS_DA,
 } from './commerce.js';
+import { initTheme, addThemeToggle } from './theme.js';
 
 /*
  * Trusted Types default policy.
@@ -201,11 +202,29 @@ export function decorateMain(main) {
 }
 
 /**
+ * Adds a meta description when the page has none (SEO), using the first paragraph.
+ * @param {Document} doc The document
+ */
+function ensureMetaDescription(doc) {
+  if (doc.head.querySelector('meta[name="description"]')) return;
+  const text = doc.querySelector('main p')?.textContent.trim()
+    || doc.querySelector('main h1')?.textContent.trim()
+    || doc.title;
+  if (!text) return;
+  const meta = doc.createElement('meta');
+  meta.name = 'description';
+  meta.content = text.replace(/\s+/g, ' ').slice(0, 155);
+  doc.head.append(meta);
+}
+
+/**
  * Loads everything needed to get to LCP.
  * @param {Element} doc The container element
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  ensureMetaDescription(doc);
+  initTheme();
   decorateTemplateAndTheme();
 
   const main = doc.querySelector('main');
@@ -239,6 +258,7 @@ async function loadEager(doc) {
  */
 async function loadLazy(doc) {
   loadHeader(doc.querySelector('body > header'));
+  addThemeToggle();
 
   const main = doc.querySelector('main');
   await loadSections(main);

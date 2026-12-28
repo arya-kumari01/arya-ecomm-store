@@ -95,3 +95,29 @@
     flex-basis: auto;
   }
 }
+
+.commerce-cart .cart-free-shipping-message {
+  display: flex;
+  align-items: center;
+  gap: var(--spacing-xsmall);
+  margin: var(--spacing-small) 0;
+  padding: var(--spacing-small) var(--spacing-medium);
+  border-left: 4px solid var(--color-positive-500);
+  border-radius: var(--shape-border-radius-1);
+  background-color: var(--color-positive-200);
+  color: var(--color-neutral-900);
+  font: var(--type-body-1-strong-font);
+}
+
+.commerce-cart .cart-free-shipping-message[hidden] {
+  display: none;
+}
+
+.commerce-cart .cart-free-shipping-message::before {
+  content: '';
+  flex: 0 0 auto;
+  width: 2rem;
+  height: 2rem;
+  background-color: currentcolor;
+  mask: url('../../icons/truck.svg') center / contain no-repeat;
+}

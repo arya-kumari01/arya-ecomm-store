@@ -174,6 +174,12 @@ export default async function decorate(block) {
 
   // Render Containers
   const createProductLink = (product) => getProductLink(product.url.urlKey, product.topLevelSku);
+
+  // Show the free-shipping hint only while the cart subtotal is under the threshold
+  const FREE_SHIPPING_THRESHOLD = 50;
+  let freeShippingMessage;
+  let showFreeShippingMessage = false;
+
   await Promise.all([
     // Cart List
     provider.render(CartSummaryList, {
@@ -188,6 +194,16 @@ export default async function decorate(block) {
       enableRemoveItem: enableRemoveItem === 'true',
       undo: undo === 'true',
       slots: {
+        Heading: (ctx) => {
+          freeShippingMessage = document.createElement('div');
+
+          freeShippingMessage.className = 'cart-free-shipping-message';
+          freeShippingMessage.textContent = `Free shipping on orders over $${FREE_SHIPPING_THRESHOLD}`;
+          freeShippingMessage.hidden = !showFreeShippingMessage;
+
+          ctx.appendChild(freeShippingMessage);
+        },
+
         Thumbnail: (ctx) => {
           const { item, defaultImageProps } = ctx;
           const anchorWrapper = document.createElement('a');
@@ -310,6 +326,12 @@ export default async function decorate(block) {
       const isEmpty = !cartData || cartData.totalQuantity < 1;
       $giftOptions.style.display = isEmpty ? 'none' : '';
       $rightColumn.style.display = isEmpty ? 'none' : '';
+
+      const subtotal = cartData?.subtotal?.excludingTax?.value
+        ?? cartData?.subtotal?.includingTax?.value
+        ?? 0;
+      showFreeShippingMessage = !isEmpty && subtotal < FREE_SHIPPING_THRESHOLD;
+      if (freeShippingMessage) freeShippingMessage.hidden = !showFreeShippingMessage;
 
       if (!cartViewEventPublished) {
         cartViewEventPublished = true;

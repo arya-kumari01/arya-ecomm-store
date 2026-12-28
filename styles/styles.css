@@ -23,7 +23,7 @@
   --color-neutral-300: #e8e8e8;
   --color-neutral-400: #d6d6d6;
   --color-neutral-500: #b8b8b8;
-  --color-neutral-600: #8f8f8f;
+  --color-neutral-600: #8b97b1;
   --color-neutral-700: #666;
   --color-neutral-800: #3d3d3d;
   --color-neutral-900: #292929;
@@ -646,4 +646,118 @@ body.columns main > .section:empty {
 */
 main[hidden] {
   display: none !important;
+}
+
+/* Dark theme: invert the neutral/brand scales used by the page and the drop-ins */
+:root.theme-dark,
+.theme-dark .dropin-design {
+  color-scheme: dark;
+  --color-brand-300: #93a3c4;
+  --color-brand-500: #c5d0ea;
+  --color-brand-600: #dde5f6;
+  --color-brand-700: #f1f5ff;
+  --color-neutral-50: #0f172a;
+  --color-neutral-100: #162036;
+  --color-neutral-200: #1e2a45;
+  --color-neutral-300: #2a3856;
+  --color-neutral-400: #3b4a6b;
+  --color-neutral-500: #62708f;
+  --color-neutral-600: #8b97b1;
+  --color-neutral-700: #b4bdd1;
+  --color-neutral-800: #e2e8f5;
+  --color-neutral-900: #f8faff;
+  --color-positive-200: #1f2d1e;
+  --color-informational-200: #1d2033;
+  --color-warning-200: #33261a;
+  --color-alert-200: #3a1f1f;
+  --color-opacity-16: rgb(0 0 0 / 16%);
+  --color-opacity-24: rgb(0 0 0 / 24%);
+  --background-color: var(--color-neutral-50);
+}
+
+/* Theme switch (sliding pill) */
+.theme-switch {
+  position: fixed;
+  right: var(--spacing-medium, 16px);
+  bottom: var(--spacing-medium, 16px);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 6.4rem;
+  height: 3.2rem;
+  padding: 0 0.8rem;
+  border: var(--shape-border-width-1, 1px) solid var(--color-neutral-400);
+  border-radius: 1.6rem;
+  background-color: var(--color-neutral-200);
+  color: var(--color-neutral-800);
+  font-size: 1.6rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.theme-switch__thumb {
+  position: absolute;
+  top: 0.3rem;
+  left: 0.3rem;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background-color: var(--color-brand-500);
+  transition: transform 0.25s ease;
+}
+
+.theme-dark .theme-switch__thumb {
+  transform: translateX(3.2rem);
+}
+
+.theme-switch__icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* icon sitting under the thumb flips to the page background color for contrast */
+.theme-switch__icon:first-of-type {
+  color: var(--color-neutral-50);
+}
+
+.theme-dark .theme-switch__icon:first-of-type {
+  color: var(--color-neutral-800);
+}
+
+.theme-switch__icon:nth-of-type(2) {
+  color: var(--color-neutral-800);
+}
+
+.theme-dark .theme-switch__icon:nth-of-type(2) {
+  color: var(--color-neutral-50);
+}
+
+.theme-switch:focus-visible {
+  outline: 2px solid var(--color-informational-800);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__thumb {
+    transition: none;
+  }
+}
+
+/* Dark theme: icons that are black background images / default-colored SVGs */
+.theme-dark header nav .nav-tools button.nav-cart-button,
+.theme-dark header nav .nav-tools button.nav-wishlist-button,
+.theme-dark header nav .nav-tools button.nav-search-button,
+.theme-dark header nav .nav-tools svg,
+.theme-dark header nav .nav-tools img {
+  filter: invert(1);
+}
+
+/* keep the cart count badge readable after the parent inversion */
+.theme-dark header nav .nav-tools button.nav-cart-button[data-count]::after {
+  filter: invert(1);
 }

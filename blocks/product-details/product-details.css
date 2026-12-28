@@ -46,6 +46,34 @@
 }
 
 
+.product-details__image-magnifier {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.product-details__image-magnifier img {
+  transition: transform 0.2s ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .product-details__image-magnifier--active {
+    cursor: zoom-in;
+  }
+
+  .product-details__image-magnifier--active img {
+    transform: scale(2);
+  }
+}
+
+.product-details__gallery .pdp-carousel__controls__button {
+  /* bigger touch target (24px min) while the visible dot keeps its size */
+  box-sizing: content-box;
+  background-clip: content-box;
+  padding: 8px;
+}
+
 .product-details__configuration {
   grid-column: 1 / span 4;
   display: grid;
